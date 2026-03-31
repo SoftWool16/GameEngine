@@ -25,7 +25,7 @@ namespace GameEngine
     {
         public InputOutputStream MouseConsole;
         public bool debug;
-        public string Console
+        private string Console
         {
             get
             { 

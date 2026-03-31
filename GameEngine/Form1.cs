@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,8 +25,24 @@ namespace GameEngine
             mouseInput.debug = true;
             mouseInput.ConnectEvents(this);
             mouseInput.ConnectStream(mouseConsole);
+
+
+            using (TextureBrush brush = new TextureBrush(Image.FromFile(path(@"GameEngine\img\GreyCoralls.png"))))
+            {
+                Bitmap bmp = new Bitmap(pictureBox1.Width, pictureBox1.Height);
+                using (Graphics g = Graphics.FromImage(bmp))
+                {
+                    g.FillRectangle(brush, 0, 0, bmp.Width, bmp.Height);
+                }
+                pictureBox1.Image = bmp;
+            }
+
         }
 
+        public static string path(string path_)
+        {
+            return System.IO.Path.Combine(Application.StartupPath.Replace(@"GameEngine\bin\Debug", ""), path_);
+        }
     }
     public class InputOutputTextbox : InputOutputStream
     {
