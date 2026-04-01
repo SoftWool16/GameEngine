@@ -25,7 +25,7 @@ namespace GameEngine
     }
     internal class PaintObject
     {
-        const string template = @"D:\projects\VisualStudio\GameEngine\GameEngine\img\template.png";
+        static string template = @"D:\projects\VisualStudio\GameEngine\GameEngine\img\template.png";
         TextureBrush Texture;
         PaintObject(string name)
         {
@@ -39,6 +39,10 @@ namespace GameEngine
                 File.Copy(template, path_, true);
             }
             return path_;
+        }
+        void Drow()
+        {
+
         }
     }
 

@@ -52,6 +52,7 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Graphics.cs" />
     <Compile Include="InputHandler.cs" />
     <Compile Include="Printer.cs" />
     <Compile Include="Program.cs" />
